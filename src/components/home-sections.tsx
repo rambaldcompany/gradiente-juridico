@@ -59,7 +59,7 @@ export function HomeSections({ locale }: { locale: Locale }) {
   return (
     <>
       <section className="nabla-field bg-[#151515] text-[#faf9f6]">
-        <div className="mx-auto grid max-w-[1400px] gap-14 px-4 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-10 lg:py-28">
+        <div className="mx-auto grid max-w-[1400px] gap-14 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:px-10 lg:py-28">
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-white/50">
               {en ? "How we work" : "Cómo trabajamos"}

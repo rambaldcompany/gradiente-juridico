@@ -30,7 +30,7 @@ export default async function UbicacionesPage() {
     <>
       <main className="overflow-x-hidden">
         <section className="bg-[#faf9f6] pt-28 text-[#151515] lg:pt-32">
-          <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-16">
+          <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:px-10 lg:py-16">
             <div>
               <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#858585]">
                 {office.region} · {office.kicker}
