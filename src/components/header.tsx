@@ -28,7 +28,7 @@ import { listExperts } from "@/lib/team";
 import { listSectors } from "@/lib/sectors";
 import { ChatCta } from "@/components/chat-cta";
 import { messages } from "@/lib/messages";
-import { prefixHref, stripLocalePrefix, type Locale } from "@/lib/locale";
+import { prefixHref, type Locale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 
 type MenuKey = "insight" | "expertise" | "people";
@@ -84,19 +84,11 @@ export function Header({
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
   }
 
-  const isHome = stripLocalePrefix(pathname) === "/";
   const megaOpen = Boolean(openMenu);
-  const onHero = isHome && !scrolled && !megaOpen && !mobileOpen;
   const linkClass = (active: boolean) =>
     cn(
-      "transition-colors",
-      megaOpen
-        ? active
-          ? "text-primary"
-          : "text-foreground/75 hover:text-foreground"
-        : active
-          ? "text-primary"
-          : "text-white/85 hover:text-white"
+      "transition-colors duration-300",
+      active ? "text-primary" : "text-foreground/75 hover:text-foreground"
     );
 
   return (
@@ -106,9 +98,9 @@ export function Header({
           "fixed inset-x-0 top-0 z-[70]",
           megaOpen
             ? "bg-white"
-            : onHero
-              ? "bg-gradient-to-b from-black/75 via-black/45 to-transparent"
-              : "border-b border-white/10 bg-black/95 shadow-lg backdrop-blur-md"
+            : scrolled
+              ? "border-b border-black/10 bg-[#faf9f6]/95 shadow-sm backdrop-blur-md"
+              : "bg-[#faf9f6]"
         )}
         onMouseLeave={scheduleClose}
         onMouseEnter={cancelClose}
@@ -116,11 +108,11 @@ export function Header({
         <div className="relative z-[71] mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
           <div className="flex h-16 items-center justify-between lg:h-[83px]">
             <LocaleLink href="/" locale={locale} className="shrink-0">
-              <Wordmark inverted={!megaOpen} />
+              <Wordmark inverted={false} />
             </LocaleLink>
 
-            <div className="flex items-center justify-end gap-9">
-              <nav className="hidden items-center gap-9 lg:flex">
+            <div className="flex items-center justify-end gap-8 lg:gap-12">
+              <nav className="hidden items-center gap-12 lg:flex">
               {[
                 { label: t.navInsight, href: "/insight", menu: "insight" as const },
                 { label: t.navPractice, href: "/practica", menu: "expertise" as const },
@@ -154,13 +146,15 @@ export function Header({
                 </LocaleLink>
               ))}
               </nav>
-              <LanguageSwitch
-                className={cn(
-                  megaOpen
-                    ? "text-foreground"
-                    : "text-white/85 hover:text-white"
-                )}
-              />
+              <LanguageSwitch className="text-foreground/70" />
+              <a
+                href={brand.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-solid hidden lg:inline-flex"
+              >
+                {locale === "en" ? "Book a consultation" : "Agenda una consulta"}
+              </a>
               <Sheet
                 open={mobileOpen}
                 modal={false}
@@ -176,7 +170,7 @@ export function Header({
                   size="icon-lg"
                   aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
                   aria-expanded={mobileOpen}
-                  className="rounded-none text-white hover:bg-white/10 hover:text-white lg:hidden"
+                  className="rounded-none text-foreground hover:bg-black/5 hover:text-foreground lg:hidden"
                   onClick={() => setMobileOpen((open) => !open)}
                 >
                   {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}

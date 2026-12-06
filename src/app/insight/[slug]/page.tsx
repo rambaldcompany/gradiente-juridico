@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ChatCta } from "@/components/chat-cta";
+import { Nabla } from "@/components/nabla";
 import { CtaLink } from "@/components/cta-link";
 import { LocaleLink } from "@/components/language-switch";
 import { listInsights, getInsight } from "@/lib/insights";
@@ -47,26 +48,30 @@ export default async function InsightArticlePage({
 
   return (
     <main className="overflow-x-hidden">
-        <section className="relative min-h-[48svh] overflow-hidden bg-black pt-24 text-white lg:min-h-[56svh]">
-          <Image
-            src={item.image}
-            alt=""
-            fill
-            className="animate-image-in object-cover"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/55" />
-          <div className="relative z-10 mx-auto flex min-h-[48svh] max-w-[1400px] flex-col justify-end px-4 py-16 sm:px-6 lg:min-h-[56svh] lg:px-10 lg:py-20">
-            <p className="animate-fade-up text-[12px] font-semibold uppercase tracking-[0.18em] text-white/70">
-              Insight · {item.kicker} · {item.dateLabel}
-            </p>
-            <h1 className="animate-fade-up mt-4 max-w-4xl font-heading text-3xl font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">
-              {item.title}
-            </h1>
-            <p className="animate-fade-up mt-6 max-w-2xl text-lg text-white/80">
-              {item.summary}
-            </p>
+        <section className="bg-[#eae6df] pt-28 text-[#151515] lg:pt-32">
+          <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-16">
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#858585]">
+                Insight · {item.kicker} · {item.dateLabel} · {item.readingMinutes} min
+              </p>
+              <h1 className="mt-4 max-w-3xl font-heading text-[2.75rem] font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl">
+                {item.title}
+              </h1>
+              <p className="mt-6 max-w-xl text-lg text-[#151515]/75">{item.summary}</p>
+            </div>
+            <div className="relative aspect-[16/10] overflow-hidden bg-white">
+              <Image
+                src={item.image}
+                alt=""
+                fill
+                className="photo-grade object-cover"
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                priority
+              />
+              <span className="absolute right-3 top-3 grid size-9 place-items-center bg-[#151515]/85 text-white">
+                <Nabla className="size-5" />
+              </span>
+            </div>
           </div>
         </section>
 

@@ -9,9 +9,9 @@ type ExpertCopy = Omit<Expert, "slug" | "name" | "email" | "image">;
 type OfficeCopy = Omit<Office, "slug" | "email" | "image" | "mapImage">;
 
 export const valuePillarsEn = [
-  { label: "Protection" },
-  { label: "Innovation" },
-  { label: "Value" },
+  { label: "Protect" },
+  { label: "Structure" },
+  { label: "Defend" },
 ];
 
 export const statsEn = [
@@ -478,46 +478,84 @@ export const sectorsEn: Record<string, SectorCopy> = {
       "Contracts aligned with ownership",
     ],
   },
-  "tecnologia-y-software": {
-    title: "Technology and software",
+  "asuntos-corporativos": {
+    title: "Corporate matters",
     description:
-      "Code, product and know-how ready for market, investment or a technical partner.",
-    body: "In software the risk is not only copying the interface: it is who owns the repository, what stays in the company and what can be shown to an investor.",
+      "Company, governance and contracts that hold the operation, not only the incorporation filing.",
+    body: "A corporate matter appears when you must incorporate, agree among partners, contract with third parties or leave clear powers to operate.",
     framework:
-      "As a rule, software is protected by copyright (Decree 1360 of 1989 and the DNDA), not by a patent on “the app”. Underlying technical inventions may go to patent if they meet novelty, inventive step and industrial application. Know-how requires a real secret: access measures, not only an NDA.",
+      "Once formed, the company is a person distinct from its partners. Managers owe good faith, diligence and loyalty. Commercial contracts define how you enter, operate and exit.",
     context: [
-      "Startups and SaaS often mix freelancers, staff and third-party libraries. Without assignments, due diligence fails. Without secrecy, the algorithm leaves in a demo or a round PDF.",
-      "We work ownership of code, secrets, patents only when the object is a patentable technical solution, and rules with vendors so the asset stays in the company.",
+      "We order bylaws, powers, shareholder agreements and the contracts that move the business, so the asset and the decisions sit in the right company.",
+      "Limited liability is not an absolute shield: it exists to venture, not to leave debts in one company and profits in another.",
     ],
     when: [
-      "You will raise capital or license the platform",
-      "Development is split between in-house and third parties",
-      "There is a technical invention besides the interface",
-      "A former employee or vendor retains repo access",
+      "You will incorporate, restructure or bring in a partner",
+      "Governance, majorities or an exit must be agreed",
+      "A supply, distribution or services contract does not cover the real business",
+      "A manager decides with a conflict of interest",
     ],
     process: [
-      "Map of code, contributions, open-source licenses and of what must not leave the perimeter",
-      "Assignments, NDAs and development agreements in the company’s name",
-      "Decision: patent vs. secret vs. copyright only",
-      "IP package for the data room",
+      "Reading of the current structure and of who decides",
+      "Bylaws, agreements and powers aligned with operations",
+      "Third-party contracts and confidentiality rules",
+      "A protocol if a conflict appears among partners or with management",
     ],
     typicalIssues: [
-      "The CTO’s personal GitHub as the only repository",
-      "A wish to “patent the app” when there is no patentable invention",
-      "Confidentiality clauses with no control of who sees the code",
-      "Open-source dependencies incompatible with the client license model",
+      "The company exists, but the business still runs in a personal name",
+      "There is no shareholders’ agreement and disagreement freezes operations",
+      "The representative’s powers do not cover the contract about to be signed",
+      "A deal with a related party never went to the highest corporate body",
     ],
     audience:
-      "Startups, SaaS and product teams that will raise capital, license or scale with third parties.",
+      "Companies, business families and founders who need corporate and contractual order.",
     includes: [
-      "Software ownership and development assignments",
-      "Trade secrets and confidentiality with real measures",
-      "Patent viability of the technical component",
-      "IP for due diligence and investment",
+      "Incorporation and bylaw adjustments",
+      "Shareholder agreements and governance",
+      "Commercial contracts of the operation",
+      "A reading of managers’ duties",
+    ],
+  },
+  "resolucion-de-controversias": {
+    title: "Dispute resolution",
+    description:
+      "When the disagreement is already here: path, risk and an outcome the business can perform.",
+    body: "Not every conflict ends in a long trial. The path follows the objective: cessation, collection, a settlement or a defense before an authority.",
+    framework:
+      "In Colombia business and IP disputes may go to courts, the SIC, the DNDA or a settlement. The path depends on the deadline, the evidence and what the client needs to happen in the market.",
+    context: [
+      "We order the file, the risk of continuing or settling, and the strategy with the rest of the team when the matter mixes trademark, contract and company.",
+      "Client detail is treated as confidential. This page describes the method, not an identifiable case.",
+    ],
+    when: [
+      "An office action, an opposition or a claim has arrived",
+      "A partner, a vendor or a licensee is in breach",
+      "A claim must be collected or defended on a contract",
+      "A third party’s mark or content is too close",
+    ],
+    process: [
+      "Reading of the commercial objective and the deadlines",
+      "Choice of path: settlement, authority or court",
+      "Evidence and communication strategy",
+      "Follow-through to an enforceable outcome",
+    ],
+    typicalIssues: [
+      "An office action is answered late because nobody held the file",
+      "The contract does not say how the conflict ends",
+      "The trademark is litigated before ownership is checked",
+      "A verbal deal cannot be performed",
+    ],
+    audience:
+      "Companies and owners who need to defend an asset or a commercial relationship with a business criterion.",
+    includes: [
+      "Dispute strategy in IP and contracts",
+      "Proceedings before the SIC, the DNDA and courts",
+      "Negotiation and enforceable settlements",
+      "Coordination with the firm’s team",
     ],
   },
   emprendimiento: {
-    title: "Startups",
+    title: "Ventures and business",
     description:
       "Brand, contracts and IP from day one, without waiting for the conflict to arrive.",
     body: "A venture often starts with a name on social media and a product in the market. The gap appears at the round, with the first partner, or when someone copies the sign.",
@@ -558,8 +596,8 @@ export const sectorsEn: Record<string, SectorCopy> = {
 
 export const expertsEn: Record<string, ExpertCopy> = {
   "duvan-rambal": {
-    role: "Lead contact",
-    practice: "Business and intellectual property",
+    role: "Electrical engineer",
+    practice: "Patents director · Commercial director",
     location: "Colombia",
     teaser:
       "First conversation on the matter: what to protect, what to contract and how to take it forward with the team on WhatsApp.",
@@ -583,8 +621,8 @@ export const expertsEn: Record<string, ExpertCopy> = {
     admitted: "Colombia",
   },
   "helena-novoa": {
-    role: "Intellectual property",
-    practice: "Trademarks and copyright",
+    role: "Attorney specializing in intellectual property and business",
+    practice: "Legal director",
     location: "Colombia",
     teaser:
       "Brand identity, content and works: registration, use in the market and rules with third parties.",

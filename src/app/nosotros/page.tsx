@@ -27,6 +27,7 @@ export default async function NosotrosPage() {
   return (
     <main className="overflow-x-hidden">
       <PageHero
+        locale={locale}
         kicker={t.about}
         title={t.aboutHeroTitle}
         description={copy.aboutPractice}

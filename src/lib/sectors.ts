@@ -64,56 +64,55 @@ export const sectors: Sector[] = [
       "derechos-de-autor",
       "contratos-y-negocios",
     ],
+    image: media.copyright,
+  },
+  {
+    slug: "asuntos-corporativos",
+    title: "Asuntos corporativos",
+    description:
+      "Sociedad, gobierno y contratos que sostienen la operación, no solo el trámite de constitución.",
+    body: "El asunto corporativo aparece cuando hay que constituir, pactar entre socios, contratar con terceros o dejar facultades claras para operar.",
+    framework:
+      "La sociedad, una vez constituida, es una persona distinta de sus socios. Los administradores quedan sujetos a buena fe, diligencia y lealtad. Los contratos comerciales definen cómo se entra, cómo se opera y cómo se sale.",
+    context: [
+      "Ordenamos estatutos, facultades, pactos entre socios y los contratos que mueven el negocio, para que el activo y las decisiones queden en la sociedad correcta.",
+      "La separación patrimonial no es un escudo absoluto: se usa para emprender, no para dejar deudas en una compañía y beneficios en otra.",
+    ],
+    when: [
+      "Vas a constituir, transformar o entrar un socio",
+      "Hay que pactar gobierno, mayorías o salida",
+      "Un contrato de suministro, distribución o prestación no cubre el negocio real",
+      "Un administrador decide con conflicto de interés",
+    ],
+    process: [
+      "Lectura de la estructura actual y de quién decide",
+      "Estatutos, pactos y poderes alineados con la operación",
+      "Contratos con terceros y reglas de confidencialidad",
+      "Protocolo si aparece un conflicto entre socios o con la administración",
+    ],
+    typicalIssues: [
+      "La sociedad existe, pero el negocio sigue a nombre personal",
+      "No hay pacto de socios y el desacuerdo paraliza la operación",
+      "Facultades del representante no alcanzan para el contrato que se va a firmar",
+      "Un negocio con un vinculado no pasó por el máximo órgano",
+    ],
+    audience:
+      "Empresas, familias empresarias y fundadores que necesitan orden societario y contractual.",
+    includes: [
+      "Constitución y ajustes estatutarios",
+      "Pactos de socios y gobierno",
+      "Contratos comerciales de la operación",
+      "Lectura de deberes de administradores",
+    ],
+    serviceSlugs: [
+      "sociedades-y-gobierno-corporativo",
+      "contratos-y-negocios",
+    ],
     image: media.corporate,
   },
   {
-    slug: "tecnologia-y-software",
-    title: "Tecnología y software",
-    description:
-      "Código, producto y know-how listos para mercado, inversión o un socio técnico.",
-    body: "En software el riesgo no es solo copiar la interfaz: es quién es dueño del repositorio, qué queda en la compañía y qué se le puede mostrar a un inversionista.",
-    framework:
-      "El software, como regla, se protege por derecho de autor (Decreto 1360 de 1989 y DNDA), no por patente de “la app”. Las invenciones técnicas subyacentes pueden ir a patente si cumplen novedad, nivel inventivo y aplicación industrial. El know-how exige secreto real: medidas de acceso, no solo un NDA.",
-    context: [
-      "Startups y SaaS suelen mezclar freelancers, plantilla y librerías de terceros. Sin cesiones, el due diligence se cae. Sin secreto, el algoritmo sale en una demo o en un PDF de ronda.",
-      "Trabajamos titularidad del código, secretos, patentes solo cuando el objeto es una solución técnica patentable, y las reglas con proveedores para que el activo quede en la sociedad.",
-    ],
-    when: [
-      "Vas a levantar capital o a licenciar la plataforma",
-      "El desarrollo está repartido entre casa y terceros",
-      "Hay una invención técnica además de la interfaz",
-      "Un exempleado o un vendor retiene acceso al repo",
-    ],
-    process: [
-      "Mapa de código, contribuciones, licencias open source y secretos",
-      "Cesiones, NDA y acuerdos de desarrollo a nombre de la compañía",
-      "Decisión patente vs. secreto vs. solo autor",
-      "Paquete de PI para el data room",
-    ],
-    typicalIssues: [
-      "GitHub personal del CTO como único repositorio",
-      "Se quiere “patentar la app” cuando no hay invención patentable",
-      "Cláusulas de confidencialidad sin control de quién ve el código",
-      "Dependencias open source incompatibles con el modelo de licencia al cliente",
-    ],
-    audience:
-      "Startups, SaaS y equipos de producto que van a levantar capital, licenciar o escalar con terceros.",
-    includes: [
-      "Titularidad de software y cesiones de desarrollo",
-      "Secretos empresariales y confidencialidad con medidas reales",
-      "Viabilidad de patente sobre el componente técnico",
-      "PI para due diligence e inversión",
-    ],
-    serviceSlugs: [
-      "patentes-de-invencion",
-      "derechos-de-autor",
-      "contratos-y-negocios",
-    ],
-    image: media.techCircuit,
-  },
-  {
     slug: "emprendimiento",
-    title: "Emprendimiento",
+    title: "Emprendimiento y empresa",
     description:
       "Marca, contratos y PI del día uno, sin esperar a que el conflicto llegue.",
     body: "El emprendimiento suele arrancar con un nombre en redes y un producto en el mercado. El hueco aparece en la ronda, en el primer socio o cuando alguien copia el signo.",
@@ -156,6 +155,47 @@ export const sectors: Sector[] = [
       "contratos-y-negocios",
     ],
     image: media.opportunity,
+  },
+  {
+    slug: "resolucion-de-controversias",
+    title: "Resolución de controversias",
+    description:
+      "Cuando el desacuerdo ya está: vía, riesgo y un resultado que el negocio pueda cumplir.",
+    body: "No todo conflicto termina en un juicio largo. La vía se elige según el objetivo: cese, cobro, acuerdo o defensa ante una autoridad.",
+    framework:
+      "En Colombia las controversias de empresa y de propiedad intelectual pueden ir a jueces, a la SIC, a la DNDA o a un acuerdo. El camino depende del plazo, de la prueba y de lo que el cliente necesita que ocurra en el mercado.",
+    context: [
+      "Ordenamos el expediente, el riesgo de seguir o de conciliar, y la estrategia con el resto del equipo cuando el asunto mezcla marca, contrato y sociedad.",
+      "El detalle de cada cliente se trata con reserva. Aquí se describe el método, no un caso identificable.",
+    ],
+    when: [
+      "Llegó un requerimiento, una oposición o una demanda",
+      "Un socio, un proveedor o un licenciatario incumple",
+      "Hay que cobrar o defender un crédito con base contractual",
+      "La marca o el contenido de un tercero está demasiado cerca",
+    ],
+    process: [
+      "Lectura del objetivo comercial y de los plazos",
+      "Elección de vía: acuerdo, autoridad o juez",
+      "Estrategia de prueba y de comunicación",
+      "Seguimiento hasta un resultado ejecutable",
+    ],
+    typicalIssues: [
+      "Se responde tarde un requerimiento porque nadie tenía el expediente",
+      "El contrato no prevé cómo se sale del conflicto",
+      "Se litiga la marca sin revisar primero la titularidad",
+      "Un acuerdo verbal no se puede cumplir",
+    ],
+    audience:
+      "Empresas y titulares que necesitan defender un activo o una relación comercial con criterio de negocio.",
+    includes: [
+      "Estrategia de controversia en PI y en contratos",
+      "Actuaciones ante SIC, DNDA y jueces",
+      "Negociación y acuerdos ejecutables",
+      "Coordinación con el equipo de la firma",
+    ],
+    serviceSlugs: ["litigios-y-solucion-de-controversias", "contratos-y-negocios"],
+    image: media.strategy,
   },
 ];
 

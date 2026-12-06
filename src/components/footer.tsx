@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { Mail, Rss } from "lucide-react";
 import { CookiePreferencesLink } from "@/components/cookie-preferences-link";
-import { brand } from "@/lib/data";
+import { LanguageSwitch } from "@/components/language-switch";
+import { Wordmark } from "@/components/wordmark";
+import { brand, localizedBrand } from "@/lib/data";
 import { messages } from "@/lib/messages";
 import { prefixHref, type Locale } from "@/lib/locale";
+import { listSectors } from "@/lib/sectors";
 
 const social = [
   {
@@ -52,56 +55,101 @@ const social = [
 
 export function Footer({ locale = "es" }: { locale?: Locale }) {
   const t = messages(locale);
+  const copy = localizedBrand(locale);
+  const sectors = listSectors(locale);
   const legal = [
-    { label: t.legalNotices, href: "/avisos-legales" },
     { label: t.privacy, href: "/privacidad" },
-    { label: t.ccpa, href: "/ccpa" },
+    { label: t.terms, href: "/terminos" },
     { label: t.suppliers, href: "/codigo-proveedores" },
+    { label: t.legalNotices, href: "/avisos-legales" },
     { label: t.press, href: "/prensa" },
-    { label: "RSS", href: "/rss-landing" },
-    { label: t.locations, href: "/ubicaciones" },
   ];
   return (
-    <footer className="bg-black text-white">
-      <div className="mx-auto max-w-[1400px] px-4 pb-7 pt-10 sm:px-6 sm:pb-8 sm:pt-12 lg:px-10">
-        <ul className="flex items-center gap-5">
-          {social.map((item) => (
-            <li key={item.label}>
-              <Link
-                href={item.href}
-                aria-label={item.label}
-                className="text-white transition-opacity hover:opacity-70"
-                {...(item.href.startsWith("http")
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-              >
-                {item.icon}
+    <footer className="bg-[#151515] text-[#faf9f6]">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-4 py-16 sm:px-6 lg:grid-cols-4 lg:px-10">
+        <div>
+          <Wordmark inverted className="h-7 lg:h-8" />
+          <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-white/70">
+            {copy.aboutShort}
+          </p>
+        </div>
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
+            {t.practice}
+          </p>
+          <ul className="mt-4 space-y-2 text-[15px]">
+            {sectors.map((sector) => (
+              <li key={sector.slug}>
+                <Link href={prefixHref(`/sectores/${sector.slug}`, locale)} className="hover:text-white/70">
+                  {sector.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
+            {locale === "en" ? "Contact" : "Contacto"}
+          </p>
+          <ul className="mt-4 space-y-2 text-[15px]">
+            <li>
+              <a href={`mailto:${brand.email}`} className="hover:text-white/70">
+                {brand.email}
+              </a>
+            </li>
+            <li>
+              <Link href={prefixHref("/contacto", locale)} className="hover:text-white/70">
+                {locale === "en" ? "Write to us" : "Escríbenos"}
               </Link>
             </li>
-          ))}
-        </ul>
-
-        <nav
-          aria-label="Enlaces legales"
-          className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[13px] text-white"
-        >
-          {legal.map((item) => (
-            <Link
-              key={item.label}
-              href={prefixHref(item.href, locale)}
-              className="hover:underline"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <CookiePreferencesLink locale={locale} className="text-left text-[13px] text-white hover:underline" />
-        </nav>
+            <li>
+              <a href={brand.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white/70">
+                {brand.phone}
+              </a>
+            </li>
+            <li>{brand.location}</li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
+            {locale === "en" ? "Legal" : "Legal"}
+          </p>
+          <ul className="mt-4 space-y-2 text-[15px]">
+            {legal.map((item) => (
+              <li key={item.href}>
+                <Link href={prefixHref(item.href, locale)} className="hover:text-white/70">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <CookiePreferencesLink locale={locale} className="text-left text-[15px] hover:text-white/70" />
+            </li>
+          </ul>
+          <ul className="mt-6 flex gap-4">
+            {social.map((item) => (
+              <li key={item.label}>
+                <Link
+                  href={item.href.startsWith("/") ? prefixHref(item.href, locale) : item.href}
+                  aria-label={item.label}
+                  className="text-white/80 hover:text-white"
+                  {...(item.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  {item.icon}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-[1400px] px-4 pb-4 pt-3 text-[12px] text-white/55 sm:px-6 lg:px-10">
-          {t.copyright} · © {new Date().getFullYear()}{" "}
-          Gradiente Jurídico
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-4 py-4 text-[12px] text-white/45 sm:px-6 lg:px-10">
+          <p>
+            {t.copyright} · © {new Date().getFullYear()} Gradiente Jurídico
+          </p>
+          <LanguageSwitch className="text-white/70" />
         </div>
       </div>
     </footer>

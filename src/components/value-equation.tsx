@@ -22,7 +22,7 @@ export function ValueEquation() {
                     className="flex flex-col items-center gap-3 text-center"
                   >
                     <div className="flex size-16 items-center justify-center rounded-full border-2 border-brand-light/40 text-brand-light">
-                      {pillar.label === "Protección" ? (
+                      {pillar.label === "Proteger" ? (
                         <div className="relative">
                           <Icon className="size-7" strokeWidth={1.5} />
                           <Copyright className="absolute -bottom-1 -right-1 size-3" />

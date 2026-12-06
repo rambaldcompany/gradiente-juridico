@@ -55,9 +55,9 @@ export default async function ExpertPage({
   return (
     <>
       <main className="overflow-x-hidden">
-        <section className="bg-black pt-28 text-white lg:pt-32">
-          <div className="mx-auto grid max-w-[1400px] items-end gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-10 lg:py-20">
-            <div className="relative aspect-[9/16] max-h-[min(85vh,920px)] w-full overflow-hidden bg-black">
+        <section className="bg-[#eae6df] pt-28 text-[#151515] lg:pt-32">
+          <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-10 lg:py-20">
+            <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden bg-[#eae6df]">
               <Image
                 src={expert.image}
                 alt={expert.name}
@@ -68,17 +68,17 @@ export default async function ExpertPage({
               />
             </div>
             <div>
-              <p className="animate-fade-up text-[12px] font-semibold uppercase tracking-[0.18em] text-white/60">
+              <p className="animate-fade-up text-[12px] font-semibold uppercase tracking-[0.18em] text-[#858585]">
                 {t.team} · {expert.location}
               </p>
               <h1 className="animate-fade-up mt-4 font-heading text-4xl font-bold uppercase leading-[0.95] tracking-tight sm:text-6xl">
                 {expert.name}
               </h1>
-              <p className="animate-fade-up mt-4 text-lg text-white/80">
+              <p className="animate-fade-up mt-4 text-lg text-[#151515]/75">
                 {expert.role} · {expert.practice}
               </p>
               <div className="animate-fade-up mt-8">
-                <CtaLink href={whatsapp}>{t.contactWhatsApp}</CtaLink>
+                <CtaLink href={whatsapp} variant="dark" locale={locale}>{t.contactWhatsApp}</CtaLink>
               </div>
             </div>
           </div>

@@ -52,28 +52,28 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #111111;
-  --brand: #ae132a;
-  --brand-navy: #111111;
-  --brand-light: #c41a34;
+  --background: #faf9f6;
+  --foreground: #151515;
+  --brand: #203b52;
+  --brand-navy: #151515;
+  --brand-light: #203b52;
   --card: #ffffff;
   --card-foreground: #111111;
   --popover: #ffffff;
   --popover-foreground: #111111;
-  --primary: #ae132a;
+  --primary: #203b52;
   --primary-foreground: #ffffff;
-  --secondary: #f4f4f4;
-  --secondary-foreground: #111111;
-  --muted: #f4f4f4;
-  --muted-foreground: #6b6b6b;
-  --accent: #f4f4f4;
-  --accent-foreground: #111111;
-  --destructive: #ae132a;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #ae132a;
-  --chart-1: #ae132a;
+  --secondary: #eae6df;
+  --secondary-foreground: #151515;
+  --muted: #eae6df;
+  --muted-foreground: #858585;
+  --accent: #eae6df;
+  --accent-foreground: #151515;
+  --destructive: #203b52;
+  --border: #e5e1d8;
+  --input: #e5e1d8;
+  --ring: #203b52;
+  --chart-1: #203b52;
   --chart-2: #111111;
   --chart-3: #6b6b6b;
   --chart-4: #c41a34;
@@ -81,12 +81,12 @@
   --radius: 0px;
   --sidebar: #111111;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #ae132a;
+  --sidebar-primary: #203b52;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #1c1c1c;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #2a2a2a;
-  --sidebar-ring: #ae132a;
+  --sidebar-ring: #203b52;
 }
 
 @layer base {
@@ -132,6 +132,41 @@
 
   .cta-link-red {
     @apply text-primary;
+  }
+
+  .btn-solid {
+    @apply items-center justify-center bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#152838];
+  }
+
+  .btn-outline {
+    @apply items-center justify-center border border-current px-5 py-3 text-sm font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-primary hover:text-white hover:border-primary;
+  }
+
+  .photo-grade {
+    filter: saturate(0.78) contrast(1.05);
+  }
+
+  .nabla-field {
+    background-image: repeating-linear-gradient(
+      -32deg,
+      transparent,
+      transparent 22px,
+      color-mix(in srgb, currentColor 14%, transparent) 22px,
+      color-mix(in srgb, currentColor 14%, transparent) 23px
+    );
+  }
+
+  .reveal-block {
+    transform: translateY(2.5rem);
+    opacity: 0;
+    transition:
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-block.is-visible {
+    transform: none;
+    opacity: 1;
   }
 
   .mega-curtain {
@@ -206,13 +241,20 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     .ken-burns,
     .animate-fade-up,
     .animate-fade-in,
     .animate-image-in,
-    .mega-curtain {
+    .mega-curtain,
+    .news-item,
+    .reveal-block {
       animation: none !important;
       transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
     }
   }
 }

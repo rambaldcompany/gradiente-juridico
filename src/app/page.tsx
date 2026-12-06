@@ -1,8 +1,5 @@
 import { Hero } from "@/components/hero";
-import { Opportunity } from "@/components/opportunity";
-import { Trending } from "@/components/trending";
-import { StatsBand } from "@/components/stats-band";
-import { FutureFirm } from "@/components/future-firm";
+import { HomeSections } from "@/components/home-sections";
 import { getLocale } from "@/lib/locale-server";
 import { messages } from "@/lib/messages";
 import { pageMeta } from "@/lib/seo";
@@ -21,12 +18,9 @@ export async function generateMetadata() {
 export default async function Home() {
   const locale = await getLocale();
   return (
-    <main className="overflow-x-hidden">
+    <main className="overflow-x-hidden bg-[#faf9f6]">
       <Hero locale={locale} />
-      <Opportunity locale={locale} />
-      <Trending locale={locale} />
-      <StatsBand locale={locale} />
-      <FutureFirm locale={locale} />
+      <HomeSections locale={locale} />
     </main>
   );
 }

@@ -32,11 +32,7 @@ export function Reveal({
     <div
       ref={ref}
       style={{ transitionDelay: visible ? `${delay}ms` : "0ms" }}
-      className={cn(
-        "translate-y-10 opacity-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        visible && "translate-y-0 opacity-100",
-        className
-      )}
+      className={cn("reveal-block", visible && "is-visible", className)}
     >
       {children}
     </div>

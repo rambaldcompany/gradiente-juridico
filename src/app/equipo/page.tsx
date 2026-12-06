@@ -25,6 +25,7 @@ export default async function EquipoPage() {
   return (
     <main className="overflow-x-hidden">
       <PageHero
+        locale={locale}
         kicker={t.team}
         title={t.ourExperts}
         description={t.teamIntro}
@@ -38,7 +39,7 @@ export default async function EquipoPage() {
                 locale={locale}
                 className="group block"
               >
-                <div className="relative aspect-[9/16] overflow-hidden bg-muted">
+                <div className="relative aspect-[3/4] overflow-hidden bg-[#eae6df]">
                   <Image
                     src={expert.image}
                     alt={expert.name}

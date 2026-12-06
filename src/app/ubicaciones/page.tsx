@@ -29,28 +29,29 @@ export default async function UbicacionesPage() {
   return (
     <>
       <main className="overflow-x-hidden">
-        <section className="relative min-h-[70svh] overflow-hidden bg-black pt-24 text-white">
-          <Image
-            src={office.image}
-            alt=""
-            fill
-            priority
-            className="object-cover"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-black/50" />
-          <div className="relative z-10 mx-auto flex min-h-[70svh] max-w-[1400px] flex-col justify-end px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
-            <p className="animate-fade-up text-[12px] font-semibold uppercase tracking-[0.18em] text-white/70">
-              {office.region} · {office.kicker}
-            </p>
-            <h1 className="animate-fade-up mt-4 font-heading text-5xl font-bold uppercase leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
-              {office.headline}
-            </h1>
-            <p className="animate-fade-up mt-6 max-w-2xl text-lg text-white/80">
-              {office.intro}
-            </p>
-            <div className="animate-fade-up mt-8">
-              <ChatCta>{t.letsTalk}</ChatCta>
+        <section className="bg-[#faf9f6] pt-28 text-[#151515] lg:pt-32">
+          <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-16">
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#858585]">
+                {office.region} · {office.kicker}
+              </p>
+              <h1 className="mt-4 font-heading text-5xl font-bold uppercase leading-[0.9] tracking-tight sm:text-7xl">
+                {office.headline}
+              </h1>
+              <p className="mt-6 max-w-xl text-lg text-[#151515]/75">{office.intro}</p>
+              <div className="mt-8">
+                <ChatCta variant="red">{t.letsTalk}</ChatCta>
+              </div>
+            </div>
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#eae6df]">
+              <Image
+                src={office.image}
+                alt=""
+                fill
+                priority
+                className="photo-grade object-cover"
+                sizes="(min-width: 1024px) 40vw, 100vw"
+              />
             </div>
           </div>
         </section>

@@ -26,6 +26,7 @@ export default async function SectoresPage() {
   return (
     <main className="overflow-x-hidden">
       <PageHero
+        locale={locale}
         kicker={t.navSectors}
         title={t.sectorsTitle}
         description={t.sectorsDesc}
@@ -44,7 +45,7 @@ export default async function SectoresPage() {
                     src={sector.image}
                     alt=""
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="photo-grade object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
                     sizes="(min-width: 768px) 33vw, 100vw"
                   />
                 </div>

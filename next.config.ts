@@ -4,11 +4,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/contacto",
-        destination: "https://wa.me/573228948551",
-        permanent: true,
-      },
-      {
         source: "/practica/asesoramiento-estrategico",
         destination: "/practica",
         permanent: true,
@@ -21,6 +16,16 @@ const nextConfig: NextConfig = {
       {
         source: "/equipo/andres-mejia",
         destination: "/equipo",
+        permanent: true,
+      },
+      {
+        source: "/ccpa",
+        destination: "/privacidad",
+        permanent: true,
+      },
+      {
+        source: "/sectores/tecnologia-y-software",
+        destination: "/sectores/asuntos-corporativos",
         permanent: true,
       },
     ];

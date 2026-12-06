@@ -11,16 +11,16 @@ export function LegalDoc({
 }) {
   return (
     <main className="overflow-x-hidden bg-white">
-        <section className="bg-black pt-28 text-white lg:pt-32">
+        <section className="bg-[#faf9f6] pt-28 text-[#151515] lg:pt-32">
           <div className="mx-auto max-w-[900px] px-4 py-16 sm:px-6 lg:py-20">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-white/60">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#858585]">
               {kicker}
             </p>
             <h1 className="mt-4 font-heading text-4xl font-bold uppercase tracking-tight sm:text-5xl">
               {title}
             </h1>
             {description ? (
-              <p className="mt-4 text-white/70">{description}</p>
+              <p className="mt-4 text-[#151515]/70">{description}</p>
             ) : null}
           </div>
         </section>

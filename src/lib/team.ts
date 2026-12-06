@@ -25,8 +25,8 @@ export const experts: Expert[] = [
   {
     slug: "duvan-rambal",
     name: "Duvan Rambal",
-    role: "Contacto principal",
-    practice: "Empresa y propiedad intelectual",
+    role: "Ingeniero electricista",
+    practice: "Director de patentes · Director comercial",
     location: "Colombia",
     email: contact.email,
     teaser:
@@ -54,8 +54,8 @@ export const experts: Expert[] = [
   {
     slug: "helena-novoa",
     name: "Helena Novoa",
-    role: "Propiedad intelectual",
-    practice: "Marcas y derechos de autor",
+    role: "Abogada especialista en propiedad intelectual y negocios",
+    practice: "Directora jurídica",
     location: "Colombia",
     email: contact.email,
     teaser:

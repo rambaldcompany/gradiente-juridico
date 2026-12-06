@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/locale";
 import { insightRecords, type InsightRecord } from "@/lib/insights-data";
+import { newsletterRecords } from "@/lib/insights-newsletter";
 import {
   INSIGHT_PAGE_SIZE,
   type Insight,
@@ -9,8 +10,28 @@ import {
 export type { Insight };
 export { INSIGHT_PAGE_SIZE };
 
+function wordCount(parts: string[]) {
+  return parts.join(" ").split(/\s+/).filter(Boolean).length;
+}
+
 function localizeInsight(record: InsightRecord, locale: Locale): Insight {
   const t = (value: Text) => value[locale] || value.es;
+  const sections = record.sections.map((section) => ({
+    title: t(section.title),
+    paragraphs: section.paragraphs.map((p) => t(p)),
+  }));
+  const takeaways = record.takeaways.map((item) => t(item));
+  const minutes = Math.max(
+    1,
+    Math.round(
+      wordCount([
+        t(record.title),
+        t(record.summary),
+        ...sections.flatMap((section) => [section.title, ...section.paragraphs]),
+        ...takeaways,
+      ]) / 200
+    )
+  );
   return {
     slug: record.slug,
     publishedAt: record.publishedAt,
@@ -19,15 +40,13 @@ function localizeInsight(record: InsightRecord, locale: Locale): Insight {
     title: t(record.title),
     summary: t(record.summary),
     dateLabel: t(record.dateLabel),
-    sections: record.sections.map((section) => ({
-      title: t(section.title),
-      paragraphs: section.paragraphs.map((p) => t(p)),
-    })),
-    takeaways: record.takeaways.map((item) => t(item)),
+    readingMinutes: minutes,
+    sections,
+    takeaways,
   };
 }
 
-const sortedRecords = [...insightRecords].sort((a, b) =>
+const sortedRecords = [...newsletterRecords, ...insightRecords].sort((a, b) =>
   b.publishedAt.localeCompare(a.publishedAt)
 );
 

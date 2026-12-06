@@ -16,16 +16,20 @@ export function InsightFeed({
   locale: Locale;
 }) {
   const t = messages(locale);
+  const kickers = [...new Set(catalog.map((item) => item.kicker))];
+  const [filter, setFilter] = useState<string>("all");
+  const filtered =
+    filter === "all" ? catalog : catalog.filter((item) => item.kicker === filter);
   const [visible, setVisible] = useState(INSIGHT_PAGE_SIZE);
   const loading = false;
-  const hasMore = visible < catalog.length;
-  const items = catalog.slice(0, visible);
+  const hasMore = visible < filtered.length;
+  const items = filtered.slice(0, visible);
   const sentinel = useRef<HTMLDivElement>(null);
 
   const loadMore = useCallback(() => {
     if (!hasMore) return;
-    setVisible((n) => Math.min(n + INSIGHT_PAGE_SIZE, catalog.length));
-  }, [catalog.length, hasMore]);
+    setVisible((n) => Math.min(n + INSIGHT_PAGE_SIZE, filtered.length));
+  }, [filtered.length, hasMore]);
 
   useEffect(() => {
     const node = sentinel.current;
@@ -42,6 +46,20 @@ export function InsightFeed({
 
   return (
     <>
+      <div className="mx-auto mb-12 flex max-w-[1400px] flex-wrap gap-2 px-4 sm:px-6 lg:px-10">
+        <FilterChip active={filter === "all"} onClick={() => { setFilter("all"); setVisible(INSIGHT_PAGE_SIZE); }}>
+          {locale === "en" ? "All" : "Todas"}
+        </FilterChip>
+        {kickers.map((kicker) => (
+          <FilterChip
+            key={kicker}
+            active={filter === kicker}
+            onClick={() => { setFilter(kicker); setVisible(INSIGHT_PAGE_SIZE); }}
+          >
+            {kicker}
+          </FilterChip>
+        ))}
+      </div>
       <div className="mx-auto grid max-w-[1400px] gap-x-8 gap-y-16 px-4 sm:px-6 md:grid-cols-2 lg:px-10">
         {items.map((item) => (
           <LocaleLink
@@ -55,12 +73,12 @@ export function InsightFeed({
                 src={item.image}
                 alt=""
                 fill
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                className="photo-grade object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
                 sizes="(min-width: 768px) 50vw, 100vw"
               />
             </div>
             <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-              {item.kicker}
+              {item.kicker} · {item.dateLabel} · {item.readingMinutes} min
             </p>
             <h2 className="mt-2 font-heading text-2xl font-semibold uppercase leading-snug tracking-wide group-hover:text-primary sm:text-3xl">
               {item.title}
@@ -86,8 +104,33 @@ export function InsightFeed({
         </div>
       ) : null}
       <p className="sr-only">
-        {items.length} / {catalog.length} · page size {INSIGHT_PAGE_SIZE}
+        {items.length} / {filtered.length} · page size {INSIGHT_PAGE_SIZE}
       </p>
     </>
+  );
+}
+
+function FilterChip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={
+        active
+          ? "bg-primary px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white"
+          : "border border-black/15 px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#151515] hover:border-primary hover:text-primary"
+      }
+    >
+      {children}
+    </button>
   );
 }

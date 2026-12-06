@@ -23,6 +23,7 @@ export default async function InsightPage() {
   return (
     <main className="overflow-x-hidden">
       <PageHero
+        locale={locale}
         kicker="Insight"
         title="Insight"
         description={t.insightPageDesc}

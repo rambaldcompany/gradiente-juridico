@@ -10,6 +10,7 @@ export type Insight = {
   title: string;
   summary: string;
   dateLabel: string;
+  readingMinutes: number;
   sections: { title: string; paragraphs: string[] }[];
   takeaways: string[];
 };

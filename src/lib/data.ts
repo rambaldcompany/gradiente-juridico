@@ -10,7 +10,6 @@ import {
   Scale,
   Shield,
   ShieldCheck,
-  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -58,15 +57,15 @@ export const contact = {
 };
 
 export const brand = {
-  tagline: "Especialistas en empresa y propiedad intelectual.",
+  tagline: "Propiedad intelectual. Visión empresarial.",
   taglineHighlight: "El derecho de crear.",
-  missionBanner: "PROTEGE LO QUE CREAS",
+  missionBanner: "PRIMERO PIENSO, LUEGO PROTEJO",
   aboutShort:
-    "Propiedad intelectual y derecho empresarial, con visión estratégica y enfoque práctico. Protegemos activos, estructuramos negocios y respaldamos decisiones clave para el crecimiento de cada empresa.",
+    "Acompañamos a empresas, emprendedores y creadores en la protección de sus activos, la estructuración de sus negocios y la defensa de sus intereses.",
   aboutFirm:
-    "Firma boutique con especial énfasis en propiedad intelectual, integrada con soluciones en derecho societario, comercial, contractual y estratégico para empresas que crean, crecen y compiten.",
+    "Propiedad intelectual con visión empresarial. Protegemos marcas, innovación, obras y contenidos. Estructuramos sociedades, contratos y relaciones de negocio. Defendemos activos, derechos y posición en el mercado.",
   aboutPractice:
-    "Boutique legal con enfoque en propiedad intelectual y derecho de los negocios. Acompañamos empresas y proyectos en la protección de sus activos, la estructuración de sus relaciones comerciales y la prevención de riesgos.",
+    "De la necesidad a la acción: diagnóstico, estrategia, ejecución y seguimiento. El cliente recibe prioridades, una ruta, la gestión documentada y los próximos pasos.",
   location: contact.location,
   locationDetail: contact.locationDetail,
   email: contact.email,
@@ -81,15 +80,15 @@ export function localizedBrand(locale: "es" | "en") {
   if (locale === "en") {
     return {
       ...brand,
-      tagline: "Specialists in business and intellectual property.",
+      tagline: "Intellectual property. A business view.",
       taglineHighlight: "The right to create.",
-      missionBanner: "PROTECT WHAT YOU CREATE",
+      missionBanner: "FIRST I THINK, THEN I PROTECT",
       aboutShort:
-        "Intellectual property and business law, with a strategic view and a practical approach. We protect assets, structure deals and back the decisions that grow a company.",
+        "We work with companies, founders and creators to protect their assets, structure their businesses and defend their interests.",
       aboutFirm:
-        "A boutique firm with a special focus on intellectual property, integrated with corporate, commercial, contractual and strategic advice for companies that create, grow and compete.",
+        "Intellectual property with a business view. We protect marks, innovation, works and content. We structure companies, contracts and business relationships. We defend assets, rights and market position.",
       aboutPractice:
-        "A legal boutique focused on intellectual property and business law. We work with companies and projects to protect their assets, structure commercial relationships and prevent risk.",
+        "From need to action: diagnosis, strategy, execution and follow-up. The client receives priorities, a path, documented work and the next steps.",
       locationDetail: "In-person and online",
     };
   }
@@ -109,9 +108,9 @@ export const navMain = [
 ];
 
 export const valuePillars: ValuePillar[] = [
-  { label: "Protección", icon: Shield },
-  { label: "Innovación", icon: Lightbulb },
-  { label: "Valor", icon: TrendingUp },
+  { label: "Proteger", icon: Shield },
+  { label: "Estructurar", icon: Building2 },
+  { label: "Defender", icon: Scale },
 ];
 
 export const services: Service[] = [

@@ -23,7 +23,7 @@ export default async function NovedadesPage() {
 
   return (
     <main className="overflow-x-hidden">
-      <PageHero kicker={t.news} title={t.news} description={t.newsDesc} />
+      <PageHero locale={locale} kicker={t.news} title={t.news} description={t.newsDesc} />
       <section id="contenido" className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-[900px] px-4 sm:px-6">
           {items.map((item, index) => (
