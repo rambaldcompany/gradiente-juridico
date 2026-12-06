@@ -142,6 +142,71 @@
     @apply items-center justify-center border border-current px-5 py-3 text-sm font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-primary hover:text-white hover:border-primary;
   }
 
+  .hero-section {
+    overflow: hidden;
+  }
+
+  .hero-frame {
+    display: grid;
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: 7rem 1rem 4rem;
+  }
+
+  .hero-copy {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-title {
+    max-width: 100%;
+    font-size: clamp(2.6rem, 4.6vw, 5.25rem);
+    overflow-wrap: break-word;
+  }
+
+  .hero-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    margin-top: 2.5rem;
+    overflow: hidden;
+    background: #eae6df;
+  }
+
+  @media (min-width: 640px) {
+    .hero-frame {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-frame {
+      padding: 9rem 2.5rem 6rem;
+    }
+
+    .hero-copy,
+    .hero-photo {
+      grid-area: 1 / 1;
+      min-width: 0;
+    }
+
+    .hero-copy {
+      width: 54%;
+      max-width: 54%;
+      align-self: center;
+    }
+
+    .hero-photo {
+      justify-self: end;
+      align-self: center;
+      width: 40%;
+      max-width: 40%;
+      margin-top: 0;
+    }
+  }
+
   .photo-grade {
     filter: saturate(0.78) contrast(1.05);
   }
