@@ -197,9 +197,6 @@ export function HomeSections({ locale }: { locale: Locale }) {
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#858585]">
               Gradiente Insights
             </p>
-            <h2 className="mt-4 font-heading text-4xl font-bold uppercase leading-[0.95] sm:text-6xl">
-              {en ? "A reading, not a feed" : "Una lectura, no un blog"}
-            </h2>
             <LocaleLink
               href={`/insight/${featured.slug}`}
               locale={locale}
